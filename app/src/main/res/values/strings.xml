@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نداء</string>
+    <string name="widget_name">نداء — مواقيت الصلاة</string>
+    <string name="widget_description">يعرض المدينة والصلاة القادمة والعد التنازلي والصلوات الخمس والتاريخ الهجري</string>
+    <string name="channel_adhan_name">الأذان وتشغيله</string>
+    <string name="channel_adhan_desc">تنبيهات الأذان الفورية عند دخول وقت الصلاة</string>
+    <string name="channel_pre_adhan_name">تنبيه ما قبل الأذان</string>
+    <string name="channel_pre_adhan_desc">نغمة هادئة قبل دخول وقت الصلاة</string>
+    <string name="channel_iqama_name">تنبيه الإقامة</string>
+    <string name="channel_iqama_desc">تنبيه عند حلول وقت إقامة الصلاة</string>
+    <string name="channel_worship_name">تنبيهات العبادات والأذكار</string>
+    <string name="channel_worship_desc">أذكار الصباح والمساء وسورة الكهف والصيام وقيام الليل</string>
+    <string name="channel_ongoing_name">شريط العد التنازلي المستمر</string>
+    <string name="channel_ongoing_desc">إشعار صامت يظهر الصلاة القادمة والوقت المتبقي في شريط الحالة</string>
+    <string name="action_mute_adhan">كتم الأذان</string>
+</resources>

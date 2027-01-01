@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle ambient teal halo behind wave emission point -->
+    <path
+        android:fillAlpha="0.22"
+        android:pathData="M56,54m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="56"
+                android:centerY="54"
+                android:gradientRadius="24">
+                <item android:color="#FF14B8A6" android:offset="0.0" />
+                <item android:color="#0014B8A6" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Radiating luminous emerald-teal soundwave arc 1 (inner) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M58.5,43.5 A12.5,12.5 0 0 1 58.5,64.5"
+        android:strokeAlpha="0.96"
+        android:strokeColor="#FF2DD4BF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Radiating luminous emerald-teal soundwave arc 2 (middle) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M63.8,37.8 A20.5,20.5 0 0 1 63.8,70.2"
+        android:strokeAlpha="0.78"
+        android:strokeColor="#FF14B8A6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+
+    <!-- Radiating luminous emerald-teal soundwave arc 3 (outer, inside 22..86 safe zone) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M69.2,32.2 A28.5,28.5 0 0 1 69.2,75.8"
+        android:strokeAlpha="0.50"
+        android:strokeColor="#FF5EEAD4"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+
+    <!-- Sculptural brushed-gold sleek crescent arc (left-centered, fusing toward soundwaves) -->
+    <path
+        android:pathData="M53.5,31.2 C40.2,30.2 29.0,40.4 29.0,54.0 C29.0,67.6 40.2,77.8 53.5,76.8 C44.2,73.1 38.2,64.4 38.2,54.0 C38.2,43.6 44.2,34.9 53.5,31.2 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="29"
+                android:startY="31"
+                android:endX="54"
+                android:endY="77">
+                <item android:color="#FFFFD77A" android:offset="0.0" />
+                <item android:color="#FFF5B942" android:offset="0.45" />
+                <item android:color="#FFCC8D1E" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Crisp resonant gold emission node bridging crescent & teal soundwaves -->
+    <path
+        android:pathData="M51.5,54m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="47"
+                android:startY="50"
+                android:endX="56"
+                android:endY="58">
+                <item android:color="#FFFFDF8F" android:offset="0.0" />
+                <item android:color="#FFF5B942" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

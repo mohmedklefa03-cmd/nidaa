@@ -1,0 +1,105 @@
+name: Build Nidaa Universal APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build-universal-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify Zero Active INTERNET Permission
+        shell: bash
+        run: |
+          python3 - <<'EOF'
+          import sys
+          import xml.etree.ElementTree as ET
+
+          ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
+          TOOLS_NS = "{http://schemas.android.com/tools}"
+
+          tree = ET.parse("app/src/main/AndroidManifest.xml")
+          root = tree.getroot()
+
+          for tag in ("uses-permission", "uses-permission-sdk-23"):
+              for elem in root.findall(tag):
+                  name = elem.attrib.get(f"{ANDROID_NS}name", "")
+                  node_rule = elem.attrib.get(f"{TOOLS_NS}node", "")
+                  if name == "android.permission.INTERNET" and node_rule != "remove":
+                      print("ERROR: Active android.permission.INTERNET found! Nidaa must stay 100% offline.")
+                      sys.exit(1)
+
+          print("OK: Zero active android.permission.INTERNET declarations in AndroidManifest.xml.")
+          EOF
+
+      - name: Run Unit Tests (including Shahat 2027-01-01 Verification)
+        run: ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Decode Release Keystore (if configured in repository secrets)
+        env:
+          NIDAA_KEYSTORE_BASE64: ${{ secrets.NIDAA_KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          if [ -n "$NIDAA_KEYSTORE_BASE64" ]; then
+            echo "$NIDAA_KEYSTORE_BASE64" | base64 --decode > nidaa-release.jks
+            echo "NIDAA_KEYSTORE_PATH=$PWD/nidaa-release.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Universal Debug & Release APKs (arm64-v8a + armeabi-v7a)
+        env:
+          NIDAA_KEYSTORE_PASSWORD: ${{ secrets.NIDAA_KEYSTORE_PASSWORD }}
+          NIDAA_KEY_ALIAS: ${{ secrets.NIDAA_KEY_ALIAS }}
+          NIDAA_KEY_PASSWORD: ${{ secrets.NIDAA_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease assembleDebug --no-daemon --stacktrace
+
+      - name: Verify Universal APK Outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -lh app/build/outputs/apk/debug/ app/build/outputs/apk/release/
+          test -f app/build/outputs/apk/debug/app-debug.apk
+          ls app/build/outputs/apk/release/app-release*.apk >/dev/null
+
+      - name: Upload Universal Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nidaa-Universal-Release-APK
+          path: app/build/outputs/apk/release/app-release*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Universal Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nidaa-Universal-Debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
